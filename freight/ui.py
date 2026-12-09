@@ -19,7 +19,7 @@ def frame(title, main, who=None, pending=0):
             form("/logout", who, '<button class="quiet">Sign out</button>')
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="referrer" content="no-referrer"><title>{h(title)} | Port Desk</title>
+    <meta name="referrer" content="same-origin"><title>{h(title)} | Port Desk</title>
     <link rel="stylesheet" href="/style.css"><script src="/counts.js" defer></script></head>
     <body><header><div class="bar"><a class="brand" href="/">Port<span>Desk</span></a><nav>{menus}</nav></div></header>
     <main><h1>{h(title)}</h1>{main}</main></body></html>"""
