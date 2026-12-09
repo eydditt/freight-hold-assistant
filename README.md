@@ -55,6 +55,8 @@ For the lecturer’s separate real Telegram demonstration, create your own bot i
 
 ## Demo video
 
+<video controls src="https://github.com/eydditt/freight-hold-assistant/raw/refs/heads/main/docs/Capstone2_Demo.mp4"></video>
+
 [Watch the captioned Port Desk demo](docs/Capstone2_Demo.mp4). The recording uses a synthetic shipment and a simulated Telegram conversation.
 
 ## Documents
