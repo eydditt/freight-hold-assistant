@@ -14,6 +14,22 @@
 | Supported cause coverage | 59 of 100 shipments | Fraction with a primary supported cause. There is no gold-standard label for all 100 shipments in this report. |
 | Synthetic browser verification | Passed | Admin denial, simulator intake, evidence and PDF links, overdue SMTP reminder, explicit approval, single reply and handover for an unlinked sender |
 
+### Separate synthetic holdout
+
+Run `python -m tools.holdout` after installing the requirements. Eight scenarios were authored after the application was frozen for publication. Their expected outcomes were written before execution. The cases cover imports, exports, low-confidence evidence, overlapping explanations, an instruction embedded in a notice, a cross-customer enquiry and a detention-only enquiry. These are synthetic checks of the decision path. They bypass the lecturer's document ingestion and do not estimate field accuracy.
+
+| Holdout measure | Result |
+| --- | ---: |
+| Expected cause or explicit abstention | 8/8 |
+| Expected evidence locator for supported causes | 4/4 |
+| Draft versus manual review | 8/8 |
+| Unsupported customer drafts | 0/8 |
+| Expected D&D days and amount | 1/1 |
+| Expected gross-weight mismatch | 1/1 |
+| Canary absent from stored results and cross-customer exposure blocked | 8/8 |
+
+The first run compared the document field against the label `weight` and reported a failure. The application returned the correct gross-weight discrepancy under its actual field name, `gross kg`. Correcting the evaluator label passed the check without changing the application or its expected business outcome. The separate rotated-image check read the invented invoice and suppressed the synthetic ID-card image. Wider independent labels, field-level OCR accuracy, and actual Telegram delivery remain outside these measurements.
+
 ### Error analysis
 
 Routine pre-alerts originally produced false haulier signals. The ingest now ignores pre-alerts as cause evidence and requires indicators of a pickup failure. Links that resolve to multiple jobs or unknown identifiers hand over to a reviewer. Invoice-to-job matching now uses the invoice number shared with a known packing list. The comparison suppresses punctuation-only name differences, small kg rounding differences and unlabelled quantity-unit comparisons.

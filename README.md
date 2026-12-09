@@ -42,6 +42,7 @@ Run the full unit suite and the aggregate dataset check locally.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m tools.holdout
 .\.venv\Scripts\python.exe -m tools.benchmark ..
 ```
 
@@ -55,9 +56,9 @@ For the lecturer’s separate real Telegram demonstration, create your own bot i
 
 ## Demo video
 
-<video controls src="https://github.com/eydditt/freight-hold-assistant/raw/refs/heads/main/docs/Capstone2_Demo.mp4"></video>
+The 42-second recording follows a synthetic shipment from the first customer message to the reviewed reply. It also shows the overdue email, staff assistant and manual review for an unlinked sender.
 
-[Watch the captioned Port Desk demo](docs/Capstone2_Demo.mp4). The recording uses a synthetic shipment and a simulated Telegram conversation.
+[Download the captioned Port Desk demo](https://github.com/eydditt/freight-hold-assistant/blob/main/docs/Capstone2_Demo.mp4?raw=true)
 
 ## Documents
 

@@ -4,16 +4,19 @@ A customer supplies a job, B/L or box reference. A sales or operations user can 
 
 ```mermaid
 flowchart TD
-    A["Legacy exports, workbook, mail, PDFs"] --> B["Local parser and OCR"]
-    C["Procedures and historical cases"] --> B
-    B --> D["Controlled evidence and topic projection"]
-    E["Telegram intake"] --> F["Identity check and ticket queue"]
-    F --> D
-    D --> G["Staff evidence review"]
-    D --> H["Read-only staff assistant"]
-    G --> I["Approved outbox"]
+    subgraph Local["Local workstation"]
+        A["Private files"] --> B["Parser and local OCR"]
+        B --> D["Evidence and masking"]
+        F["Identity check and queue"] --> D
+        D --> M["Optional local model: topic codes only"]
+        D --> H["Read-only staff assistant"]
+        M --> H
+        D --> G["Staff evidence review"]
+        G --> I["Approved outbox"]
+    end
+    E["Telegram intake"] --> F
     I --> J["Telegram reply"]
-    F --> K["Overdue reminder"]
+    F --> K["Overdue email"]
 ```
 
 | Responsibility | Implementation |
