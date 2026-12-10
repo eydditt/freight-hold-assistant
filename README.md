@@ -56,9 +56,9 @@ For the lecturer’s separate real Telegram demonstration, create your own bot i
 
 ## Demo video
 
-The 42-second recording follows a synthetic shipment from the first customer message to the reviewed reply. It also shows the overdue email, staff assistant and manual review for an unlinked sender.
+The captioned demo follows a fictional shipment from intake to approved reply. It also shows the overdue email, staff assistant, and two manual-review cases using local simulators.
 
-[Download the captioned Port Desk demo](https://github.com/eydditt/freight-hold-assistant/blob/main/docs/Capstone2_Demo.mp4?raw=true)
+https://github.com/user-attachments/assets/3aaaa5bd-502e-4cbf-b751-a0e7660f9d25
 
 ## Documents
 
